@@ -96,6 +96,15 @@ void SSD1306::InitHardware()
 
 	if (type != LCD_1106_128x64)
 		SendCommand(SSD1306_CMD_DEACTIVATE_SCROLL);	// 0x2E
+	else {
+    	for (u8 page = 0; page < 8; page++) {
+			SendCommand(SSD1306_CMD_SET_PAGE | page);
+            SendCommand(SSD1306_CMD_SET_COLUMN_LOW | 0);
+            SendCommand(SSD1306_CMD_SET_COLUMN_HIGH | 0);
+            for (int col = 0; col < 132; col++)
+            	SendData(0x00);
+        }
+	}
 }
 
 void SSD1306::SendCommand(u8 command)
